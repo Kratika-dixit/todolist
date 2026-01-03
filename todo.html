@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+      .todo,
+      .taking-input{
+display:grid;
+grid-template-columns: 200px 150px 100px;
+column-gap: 10px;
+row-gap:10px;
+      }  
+      .taking-input{
+        margin-bottom: 10px;
+        height:30px;
+      }
+      .delete-button{
+background-color: rgb(167, 2, 2);
+height: 30px;
+border:none;
+color:white;
+      }
+     .add{
+        background-color: rgb(3, 142, 3);
+        color:white;
+        border:none;
+     }
+    </style>
+    <h1>Todo-list</h1>
+    <div class="taking-input">
+    <input placeholder="enter your work" class="add-button">
+    <input type="date" class="due-date">
+    <button onclick="add()" class="add">add</button>
+    </div>
+    <div class="todo"> </div>
+    <script>
+        const list = [];
+       function render(){
+        let todolist='';
+        for(let i=0;i<list.length;i++){
+            const todoObject=list[i];
+            const name=todoObject.name;
+            const duee=todoObject.date;
+            const html= 
+               `<div> ${name}</div>
+               <div>${duee}</div>
+                <button onclick="list.splice(${i},1);
+                render();" class="delete-button">
+                delete
+        </button>`
+        ;
+                
+            todolist+=html;
+        }
+        document.querySelector('.todo').innerHTML=todolist;
+    }
+        
+    
+        function add(){
+const inputelement=document.querySelector('.add-button');
+const val = inputelement.value;
+ const duedate=document.querySelector('.due-date');
+        const duee=duedate.value;
+list.push({name:val,date:duee});
+render();
+}
+    </script>
+   
+</body>
+</html>
