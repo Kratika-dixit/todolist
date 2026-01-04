@@ -10,7 +10,7 @@
       .todo,
       .taking-input{
 display:grid;
-grid-template-columns: 200px 150px 100px;
+grid-template-columns: 200px 150px 100px 100px;
 column-gap: 10px;
 row-gap:10px;
       }  
@@ -34,6 +34,7 @@ color:white;
     <div class="taking-input">
     <input placeholder="enter your work" class="add-button">
     <input type="date" class="due-date">
+    <input type="time" class="time">
     <button onclick="add()" class="add">add</button>
     </div>
     <div class="todo"> </div>
@@ -45,9 +46,11 @@ color:white;
             const todoObject=list[i];
             const name=todoObject.name;
             const duee=todoObject.date;
+            const time= todoObject.time;
             const html= 
                `<div> ${name}</div>
                <div>${duee}</div>
+               <div>${time}</div>
                 <button onclick="list.splice(${i},1);
                 render();" class="delete-button">
                 delete
@@ -65,7 +68,9 @@ const inputelement=document.querySelector('.add-button');
 const val = inputelement.value;
  const duedate=document.querySelector('.due-date');
         const duee=duedate.value;
-list.push({name:val,date:duee});
+        const time=document.querySelector('.time');
+        const t=time.value;
+list.push({name:val,date:duee,time:t});
 render();
 }
     </script>
