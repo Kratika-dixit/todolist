@@ -35,14 +35,31 @@ color:white;
     <input placeholder="enter your work" class="add-button">
     <input type="date" class="due-date">
     <input type="time" class="time">
-    <button onclick="add()" class="add">add</button>
+    <button class="add">add</button> 
     </div>
     <div class="todo"> </div>
     <script>
         const list = [];
        function render(){
         let todolist='';
-        for(let i=0;i<list.length;i++){
+        list.forEach((todoObject,index)=>{
+
+            const name=todoObject.name;
+            const duee=todoObject.date;
+            const time= todoObject.time;
+            const html= 
+               `<div> ${name}</div>
+               <div>${duee}</div>
+               <div>${time}</div>
+                <button  class="delete-button">
+                delete
+        </button>`
+        ;
+                
+            todolist+=html;
+        })
+        
+        /*for(let i=0;i<list.length;i++){//foreach method bhi use kr skte .foreach(todoObject,index){}
             const todoObject=list[i];
             const name=todoObject.name;
             const duee=todoObject.date;
@@ -58,10 +75,18 @@ color:white;
         ;
                 
             todolist+=html;
-        }
+        }*/
         document.querySelector('.todo').innerHTML=todolist;
+        document.querySelectorAll('.delete-button').forEach((deletebutton,index)=>{
+            deletebutton.addEventListener('click',()=>{
+                list.splice(index,1);
+                render();
+            })
+        })
     }
-        
+     document.querySelector('.add').addEventListener('click',()=>{
+        add();
+     });   
     
         function add(){
 const inputelement=document.querySelector('.add-button');
